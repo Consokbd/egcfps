@@ -1,5 +1,5 @@
 specVersion: "v1"
-serviceId: "app"
+serviceId: "apk"
 location: "us-central1"
 schema:
   source: "./schema"
@@ -7,6 +7,7 @@ schema:
     postgresql:
       database: "fdcdb"
       cloudSql:
-        instanceId: "app-fdc"
-      # schemaValidation: "COMPATIBLE"
+        instanceId: "apk-fdc"
+        # schemaValidation: "STRICT"     # STRICT mode makes Postgres schema match Data Connect exactly.
+        # schemaValidation: "COMPATIBLE" # COMPATIBLE mode makes Postgres schema compatible with Data Connect.
 connectorDirs: ["./example"]

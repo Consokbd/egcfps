@@ -1,11 +1,16 @@
 import React from 'react'
 
-export default function CourierTable({ courriers, onUpdate, onRemove }) {
+function formatNumber(n, length = 4) {
+  return String(n).padStart(length, '0')
+}
+
+
+export default function CourierTable({ courriers, onUpdate, onRemove, onPrint }) {
   function formatDateTime(iso) {
     if (!iso) return ''
     try {
       const d = new Date(iso)
-      return d.toLocaleString()
+      return d.toLocaleString('fr-FR')
     } catch {
       return iso
     }
@@ -14,36 +19,6 @@ export default function CourierTable({ courriers, onUpdate, onRemove }) {
   function setNowField(id, field) {
     const now = new Date().toISOString()
     onUpdate(id, { [field]: now })
-  }
-
-  function printAR(c) {
-    const w = window.open('', '_blank', 'height=400,width=600')
-    const html = `
-      <html>
-        <head>
-          <title>${c.arNumber} — A/R</title>
-          <style>
-            body { font-family: Arial, sans-serif; padding:20px; }
-            .label { border:2px dashed #222; padding:16px; display:block; width:100%; text-align:center; }
-            h1{ margin:0 0 8px 0 }
-            p{ margin:4px 0 }
-          </style>
-        </head>
-        <body>
-          <div class="label">
-            <h1>FPS A/R</h1>
-            <p><strong>${c.arNumber}</strong></p>
-            <p>Heure: ${formatDateTime(c.createdAt)}</p>
-            <p>Objet: ${escapeHtml(c.objet || '')}</p>
-            <p>Expéditeur: ${escapeHtml(c.expediteur || '')}</p>
-            <p><em>Accusé de réception</em></p>
-          </div>
-          <script>window.onload = () => { window.print(); }</script>
-        </body>
-      </html>
-    `
-    w.document.write(html)
-    w.document.close()
   }
 
   function escapeHtml(str) {
@@ -97,6 +72,7 @@ export default function CourierTable({ courriers, onUpdate, onRemove }) {
     const rows = data.map(d => `<tr>
       <td>${d.id}</td>
       <td>${d.arNumber}</td>
+      <td>${d.nombreAnx}</td>
       <td>${formatDateTime(d.createdAt)}</td>
       <td>${escapeHtml(d.objet || '')}</td>
       <td>${escapeHtml(d.expediteur || '')}</td>
@@ -139,12 +115,14 @@ export default function CourierTable({ courriers, onUpdate, onRemove }) {
           {courriers.map(c => (
             <tr key={c.id}>
               <td>
-                <div><strong>{c.arNumber}</strong></div>
+                <div><strong>{formatNumber(c.arNumber)}</strong></div>
+                <div><strong>{formatNumber(c.nombreAnx)}</strong></div>
                 <div className="small">Reçu: {formatDateTime(c.createdAt)}</div>
                 <div><em>{c.objet}</em></div>
                 <div className="small">Expéditeur: {c.expediteur}</div>
                 <div className="mini-actions">
-                  <button onClick={() => printAR(c)}>Imprimer A/R</button>
+                  {/* Appel correct de la fonction onPrint */}
+                  <button onClick={() => onPrint(c)}>Imprimer A/R</button>
                 </div>
               </td>
 

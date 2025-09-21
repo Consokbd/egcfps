@@ -10,11 +10,13 @@
   "dependencies": {
     "@dataconnect/generated": "file:dataconnect-generated/js/example-connector",
     "file-saver": "^2.0.5",
-    "firebase": "^12.1.0",
+    "firebase": "^12.2.1",
     "jspdf": "^3.0.2",
     "jspdf-autotable": "^5.0.2",
+    "qrcode.react": "^4.2.0",
     "react": "^18.0.0",
     "react-dom": "^18.0.0",
+    "react-qr-code": "^2.0.18",
     "xlsx": "^0.18.5"
   },
   "devDependencies": {

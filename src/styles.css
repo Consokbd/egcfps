@@ -2,6 +2,10 @@
   --accent: #2b7cff;
   --muted: #666;
   --bg: #f6f8fb;
+  --danger: #e63946; /* Rouge pour supprimer */
+  --danger-hover: #c92d3f;
+  --success: #2ecc71; /* Vert pour impression QR */
+  --success-hover: #27ae60;
 }
 
 *{box-sizing:border-box}
@@ -12,6 +16,17 @@ body{
   background-size: cover;
   color:#111;
   padding:16px;
+
+  /* ✅ Centrer le contenu */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.app{
+  max-width: 1100px;   /* ✅ agrandi */
+  width: 100%;
 }
 
 .logo {
@@ -22,32 +37,37 @@ body{
 
 .app header{
   margin-bottom:12px;
-  display: flex;           /* Ajouté */
-  align-items: center;     /* Ajouté */
+  display: flex;
+  align-items: center;
+  justify-content: center; /* centrer le logo + titre */
+  text-align: center;
 }
 
 h1{
   margin:0 0 8px 0;
-  font-size: 2.2rem;       /* Optionnel : agrandir le titre */
-  line-height: 1.1;        /* Optionnel : meilleur alignement vertical */
+  font-size: 2.4rem;   /* ✅ un peu plus grand */
+  line-height: 1.1;
 }
-h2{ margin:8px 0 }
+h2{ margin:8px 0; text-align: center; }
 
 main{
   display:flex;
+  flex-direction: column;   /* ✅ Mettre en colonne */
+  align-items:center;
   gap:18px;
-  align-items:flex-start;
 }
 
 .left, .right{
   background: #fff;
-  padding:14px;
+  padding:16px;
   border-radius:8px;
   box-shadow: 0 6px 18px rgba(20,30,50,0.06);
 }
 
-.left{ width:320px }
-.right{ flex:1; min-width:700px }
+.left{
+  width:100%;
+  max-width:700px; /* ✅ agrandi */
+}
 
 .form label{
   display:block;
@@ -56,26 +76,58 @@ main{
 }
 .form input{
   width:100%;
-  padding:8px;
+  padding:10px;
   margin-top:6px;
   border:1px solid #ddd;
   border-radius:6px;
 }
 
-.form-actions{ margin-top:12px; text-align:right }
+.form-actions{ 
+  margin-top:12px; 
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+/* ✅ Styles boutons */
 button{
   background:var(--accent);
   color:white;
   border:none;
-  padding:8px 12px;
+  padding:10px 14px;
   border-radius:6px;
   cursor:pointer;
+  transition: background .2s, transform .1s;
+  font-size: 14px;
 }
 button:hover{ filter:brightness(.95) }
 button:active{ transform:translateY(1px) }
 
+/* Impression QR en vert */
+button.print{
+  background: var(--success);
+  order: -1; /* ✅ le mettre en premier */
+}
+button.print:hover{
+  background: var(--success-hover);
+}
+
+/* Bouton supprimer en rouge */
+button.delete{
+  background: var(--danger);
+}
+button.delete:hover{
+  background: var(--danger-hover);
+}
+
+/* Bouton éditer (bleu par défaut) */
+button.edit{
+  background: var(--accent);
+}
+
+/* Table stylisée si tu en gardes une */
 .table-wrap{ width:100% }
-.table-actions{ margin-bottom:8px; display:flex; gap:8px; }
 .courier-table{ width:100%; border-collapse:collapse; font-size:13px }
 .courier-table th, .courier-table td{
   border:1px solid #e6e9ef;
@@ -84,11 +136,7 @@ button:active{ transform:translateY(1px) }
 }
 .courier-table th{ background:#fbfdff; text-align:left }
 
-.small{ font-size:12px; color:var(--muted); margin-top:6px }
-.mini-actions button{ margin-top:6px; padding:6px 8px; font-size:12px; }
-
 .actions-column{ display:flex; flex-direction:column; gap:6px }
-.actions-column button{ background:#4b5563 }
 
 footer{
   margin-top:12px;
@@ -117,3 +165,80 @@ footer{
 .rdc-flag-line span { background: #ffe600; }     /* Jaune */
 .rdc-flag-line::after { background: #e60026; }   /* Rouge */
 
+
+/* --- Login Page Styles --- */
+.login-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh; /* prend toute la page */
+  width: 100vh;
+  background: linear-gradient(135deg, #2b7cff, #6a11cb);
+  font-family: 'Inter', sans-serif;
+  padding: 20px;
+}
+
+.login-form {
+  background: white;
+  padding: 32px;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  width: 100%;
+  max-width: 360px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.login-form label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+  display: flex;
+  flex-direction: column;
+}
+
+.login-form input {
+  margin-top: 6px;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  font-size: 14px;
+  outline: none;
+  transition: border 0.2s, box-shadow 0.2s;
+}
+
+.login-form input:focus {
+  border-color: #2b7cff;
+  box-shadow: 0 0 0 2px rgba(43,124,255,0.2);
+}
+
+.login-form button {
+  background: #2b7cff;
+  color: white;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.login-form button:hover {
+  background: #1a5bcc;
+}
+
+.login-form button:active {
+  transform: scale(0.98);
+}
+
+.login-page header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.login-page .logo {
+  height: 64px;
+  margin-bottom: 12px;
+}
