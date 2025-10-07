@@ -158,7 +158,7 @@ export default function App() {
                   second: '2-digit'
                 })}
                 <br />
-                <div style={{ fontWeight: 'bold' }}>Promouvoir la Santé en RDC</div>
+                <div style={{ fontWeight: 'regular', fontSize:'0.3cm' }}>Pour l'amélioration de l'offre des soins de santé</div>
               </div>
             </div>
             <div style={{ flex: 'none', marginLeft: '0cm', display: 'flex', alignItems: 'center' }}>
