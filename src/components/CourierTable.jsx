@@ -28,11 +28,11 @@ export default function CourierTable({ courriers, onUpdate, onRemove, onPrint })
   function exportCSV() {
     if (!courriers.length) return alert('Aucune donnée à exporter')
     const headers = [
-      'ID','AR Number','Created At','Objet','Expediteur',
+      'ID','AR Number','Nombre d\'Anx','Created At','Objet','Expediteur',
       'DG Sortie Date','DGA Sortie Date','Oriente A','Remise DateHeure','Retour DateHeure','Ampliation','Sortie Number','Sortie Date'
     ]
     const rows = courriers.map(c => ([
-      c.id, c.arNumber, c.createdAt, c.objet, c.expediteur,
+      c.id, c.arNumber, c.nombreAnx, c.createdAt, c.objet, c.expediteur,
       c.dgSortieDate, c.dgaSortieDate, c.orienteA, c.remiseDateHeure, c.retourDateHeure, c.ampliation, c.sortieNumber, c.sortieDate
     ]))
     const csv = [headers, ...rows].map(r => r.map(cell => `"${String(cell ?? '').replace(/"/g,'""')}"`).join(',')).join('\n')
@@ -99,6 +99,7 @@ export default function CourierTable({ courriers, onUpdate, onRemove, onPrint })
         <thead>
           <tr>
             <th>Réception (A/R)</th>
+            <th>Nombre d'Anx</th>
             <th>DG (date sortie)</th>
             <th>DGA (date sortie & orientation)</th>
             <th>Remise (date/heure)</th>
@@ -116,7 +117,7 @@ export default function CourierTable({ courriers, onUpdate, onRemove, onPrint })
             <tr key={c.id}>
               <td>
                 <div><strong>{formatNumber(c.arNumber)}</strong></div>
-                <div><strong>{formatNumber(c.nombreAnx)}</strong></div>
+                {/*<div><strong>{formatNumber(c.nombreAnx)}</strong></div>*/}
                 <div className="small">Reçu: {formatDateTime(c.createdAt)}</div>
                 <div><em>{c.objet}</em></div>
                 <div className="small">Expéditeur: {c.expediteur}</div>
@@ -124,6 +125,9 @@ export default function CourierTable({ courriers, onUpdate, onRemove, onPrint })
                   {/* Appel correct de la fonction onPrint */}
                   <button onClick={() => onPrint(c)}>Imprimer A/R</button>
                 </div>
+              </td>
+              <td>
+                <div><strong>{formatNumber(c.nombreAnx)}</strong></div>
               </td>
 
               <td>
